@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=test_00
-#SBATCH --account=naiss2026-3-667-gpu    # or naiss2026-1-3-gpu (Bolin)     
+#SBATCH --account=naiss2026-3-667-gpu    # or naiss2026-1-3-gpu (Bolin)    
 #SBATCH --time=00:45:00                  # or naiss2025-3-39-gpu (KTH)
+
 #SBATCH --partition=gpu
 #SBATCH --nodes=2                        # n. of nodes = ntasks/4. Modify only this for bigger runs
 #SBATCH --ntasks-per-node=4              # don't change this, it must be == --gpus-per-node
 #SBATCH --gpus-per-node=4                # don't change this, it must be == --ntasks-per-node
 #SBATCH --cpus-per-task=72               # 72 for GH200, must be >= OMP_NUM_THREADS
+#SBATCH --mem=0
+
 #SBATCH -o %x_%j.o
 #SBATCH -e %x_%j.e
 
