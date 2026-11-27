@@ -6,11 +6,9 @@ ml GPU/Python/3.13.5-bare-gcc-2025b-eb
 # Export useful env variables
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 export OMP_PLACES=cores
-#export OMP_PROC_BIND=close
-export MPIR_CVAR_GPU_SMI=1
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK     # as in the reference script (LUMI used 2 because of an OpenMP bug)
 export OMP_PLACES=cores
-export OMP_PROC_BIND=close
+export OMP_PROC_BIND=close                      # only useful if using OpenMP
 
 # Load pySEMTools (to adapt from Adalberto)
 #source /nobackup/proj/disk/kthmech/personal/adperez/gpu_software/python_3.13.5_gpu/bin/activate # Activate python enviroment
