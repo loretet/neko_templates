@@ -136,7 +136,7 @@ config_cpu() {
 }
 # GPU:
 config_gpu() {
-    ./configure --prefix=$PWD FC=mpifort CC=mpicc CFLAGS="-O3" FCFLAGS="-O3 -I$EBROOTHDF5/include" --with-cuda=${CUDA_HOME} NVCC=nvcc CUDA_ARCH="-arch=sm_90" CUDA_CFLAGS="-O2 -DHAVE_DEVICE_MPI=1" --enable-device-mpi --enable-openmp #--with-hdf5=$EBROOTHDF5
+	./configure --prefix=$PWD  CC=gcc FC=gfortran MPICC=mpicc MPIFC=mpif90 CFLAGS="-O3" FCFLAGS="-O3 -I/software/sse2/el9_gh200/easybuild/prefix/software/HDF5/1.14.6-gmpichcnvpl-14.3.0/include" --with-cuda=${CUDA_HOME} NVCC=nvcc CUDA_ARCH="-arch=sm_90" CUDA_CFLAGS="-O2 -DHAVE_DEVICE_MPI=1" --enable-device-mpi --enable-openmp --with-hdf5=/software/sse2/el9_gh200/easybuild/prefix/software/HDF5/1.14.6-gmpichcnvpl-14.3.0 LDFLAGS="-L/usr/lib64 -lstdc++"
 }
 
 # To switch between CPU and GPU versions of Neko (if present):
