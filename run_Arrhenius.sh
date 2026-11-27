@@ -12,17 +12,13 @@
 
 casename="vreman"
 mesh="n_16"                             
-
 CASE_FILE="${casename}.case"
+NEKO_EXEC="neko_${casename}"             # user executable built with makeneko, in the submit directory
 
 MESH_FILE="/nobackup/proj/disk/abl-simulations/personal/ldl/meshes/${mesh}.nmsh"
 OUTPUT_DIR="/nobackup/proj/disk/abl-simulations/personal/ldl/SIM_DIR/output/${mesh}/${casename}/"
 LOG_DIR="/nobackup/proj/disk/abl-simulations/personal/ldl/SIM_DIR/output/${mesh}/logfiles/"
 CLEAN_SCRIPT="/home/ldl/scripts/clean_csv.sh"                         
-
-# Executable: use ONE of the two.
-NEKO_EXEC="neko_${casename}"             # user executable built with makeneko, in the submit directory
-# NEKO_EXEC="/home/ldl/neko_gpu/bin/neko"  #ref build
 
 SBATCH_TIME=$(grep -m1 "^#SBATCH --time=" "$0" | cut -d'=' -f2 | awk '{print $1}')
 
@@ -40,12 +36,13 @@ echo "  Case File: $CASE_FILE"
 echo "  Neko Executable: $NEKO_EXEC"
 echo "  Output Directory: $OUTPUT_DIR"
 
-# Modules: must match the environment the executable was built with
-module reset
-ml GPU/buildenv-gcccuda/2026.03-cu13.0 GPU/buildtool-easybuild/5.2.1-hpca3ef7d197 GCC/14.3.0 MPICH/4.3.2-CUDA-12.9.1 HDF5/1.14.6
-# load JSON-Fortran
-source /nobackup/proj/disk/kthmech/shared/software/json-fortran/install/GPU_buildenv-gcccuda_2026.03-cu13.0/env.sh
+mkdir -p "${LOG_DIR}" "${OUTPUT_DIR}"
 
+# Modules: must match the environment the executable was built with
+source ~/gpu_env.sh
+ml list 2>&1   # log the loaded modules
+
+# Environment variables
 export MPIR_CVAR_GPU_SMI=1
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK     # as in the reference script (LUMI used 2 because of an OpenMP bug)
 export OMP_PLACES=cores
@@ -62,25 +59,23 @@ if [ "$OMP_NUM_THREADS" -gt "$SLURM_CPUS_PER_TASK" ]; then
     exit 1
 fi
 
-mkdir -p "${LOG_DIR}" "${OUTPUT_DIR}"
-
-ml list 2>&1   # log the loaded modules
-
+# Set up GPU run
 cat << EOF > ./select_gpu
 #!/bin/bash
 export CUDA_VISIBLE_DEVICES=\$SLURM_LOCALID
 exec \$*
 EOF
-
 chmod +x ./select_gpu
 
-# Update the case file (same as on LUMI)
+# Update the case file (run script is the master)
 sed -i "s|\"output_directory\":.*|\"output_directory\": \"$OUTPUT_DIR\",|g" "$CASE_FILE"
 sed -i "s|\"mesh_file\":.*|\"mesh_file\": \"$MESH_FILE\",|g" "$CASE_FILE"
 sed -i "s|\"job_timelimit\":.*|\"job_timelimit\": \"$SBATCH_TIME\",|g" "$CASE_FILE"
 
+# Run and log the case
 srun --unbuffered ./select_gpu ./${NEKO_EXEC} ${CASE_FILE} > "${LOG_DIR}/log.run_${casename}" 2>&1
 
+# Clean after the run
 rm -f ./select_gpu
 mv *0.* "${OUTPUT_DIR}"
 if [ -n "$CLEAN_SCRIPT" ] && [ -x "$CLEAN_SCRIPT" ]; then
