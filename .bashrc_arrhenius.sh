@@ -125,13 +125,9 @@ alias cdbolin="cd /nobackup/proj/disk/bolinc/personal/ldl"
 # To compile for GPU on ARRHENIUS, you have to get an interactive node and load the GPU build module: 
 alias get_gpu_node="interactive -A $KTH_PROJ_GPU -p gpu --gpus 1 -t 00:15:00"
 
-# Then load the modules:
+# Then load the modules and variables/software:
 alias mlneko_gpu="source ~/gpu_env.sh"
 alias mlneko_cpu="source ~/cpu_env.sh"
-
-# Load JSON_Fortran as well:
-alias jsonf_gpu="source /nobackup/proj/disk/kthmech/shared/software/json-fortran/install/GPU_buildenv-gcccuda_2026.03-cu13.0/env.sh"
-alias jsonf_cpu="source /nobackup/proj/disk/kthmech/shared/software/json-fortran/install/buildenv-gcc_2026.03-mpich/env.sh"
 
 # And finally make clean, ./regen.sh and configure:
 # CPU:
