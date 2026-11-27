@@ -42,12 +42,6 @@ mkdir -p "${LOG_DIR}" "${OUTPUT_DIR}"
 source ~/gpu_env.sh
 ml list 2>&1   # log the loaded modules
 
-# Environment variables
-export MPIR_CVAR_GPU_SMI=1
-export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK     # as in the reference script (LUMI used 2 because of an OpenMP bug)
-export OMP_PLACES=cores
-export OMP_PROC_BIND=close
-
 if [ "$SLURM_NTASKS_PER_NODE" -ne "$SLURM_GPUS_PER_NODE" ]; then
     echo "Error: Rank-to-GPU mismatch. Tasks: $SLURM_NTASKS_PER_NODE, GPUs: $SLURM_GPUS_PER_NODE"
     echo "--ntasks-per-node must be == to --gpus-per-node"
