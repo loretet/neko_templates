@@ -1,7 +1,7 @@
 # Load GPU modules
 module purge
 ml GPU/buildenv-gcccuda/2026.03-cu13.0
-ml GPU/Python/3.13.5-bare-gcc-2025b-eb
+# ml GPU/Python/3.13.5-bare-gcc-2025b-eb # potentially load Python module: currently using the home/ env 
 
 # Export useful env variables
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
