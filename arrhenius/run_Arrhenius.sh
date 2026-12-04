@@ -16,12 +16,13 @@
 
 casename="vreman"
 mesh="n_16"                             
+CASE_DIR="/nobackup/proj/disk/abl-simulations/personal/ldl/SIM_DIR"
 CASE_FILE="${casename}.case"
 NEKO_EXEC="neko_${casename}"             # user executable built with makeneko, in the submit directory
 
 MESH_FILE="/nobackup/proj/disk/abl-simulations/personal/ldl/meshes/${mesh}.nmsh"
-OUTPUT_DIR="/nobackup/proj/disk/abl-simulations/personal/ldl/SIM_DIR/output/${mesh}/${casename}/"
-LOG_DIR="/nobackup/proj/disk/abl-simulations/personal/ldl/SIM_DIR/output/${mesh}/logfiles/"
+OUTPUT_DIR="${CASE_DIR}/output/${mesh}/${casename}/"
+LOG_DIR="${CASE_DIR}/output/${mesh}/logfiles/"
 CLEAN_SCRIPT="/home/ldl/scripts/clean_csv.sh"                         
 
 SBATCH_TIME=$(grep -m1 "^#SBATCH --time=" "$0" | cut -d'=' -f2 | awk '{print $1}')
@@ -79,3 +80,7 @@ mv *0.* "${OUTPUT_DIR}"
 if [ -n "$CLEAN_SCRIPT" ] && [ -x "$CLEAN_SCRIPT" ]; then
     "$CLEAN_SCRIPT" "${OUTPUT_DIR}"
 fi
+
+# Run postprocessing script
+nekabl-summary  ${CASE_DIR}     # text summary of the PP (case, log, files, u*, L, zi ...)
+nekabl-explore  ${CASE_DIR}     # ~30 figures + summary.txt in ./nekabl_figures
