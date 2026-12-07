@@ -43,8 +43,9 @@ echo "  Output Directory: $OUTPUT_DIR"
 
 mkdir -p "${LOG_DIR}" "${OUTPUT_DIR}"
 
-# Modules: must match the environment the executable was built with
+# Modules and variables: must match the environment the executable was built with
 source ~/gpu_env.sh
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK   
 ml list 2>&1   # log the loaded modules
 
 if [ "$SLURM_NTASKS_PER_NODE" -ne "$SLURM_GPUS_PER_NODE" ]; then
