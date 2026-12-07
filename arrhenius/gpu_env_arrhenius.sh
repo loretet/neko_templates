@@ -7,7 +7,6 @@ ml GPU/buildenv-gcccuda/2026.03-cu13.0
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 export OMP_PLACES=cores
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK     # as in the reference script (LUMI used 2 because of an OpenMP bug)
-export OMP_PLACES=cores
 export OMP_PROC_BIND=close                      # only useful if using OpenMP
 
 # Load pySEMTools (to adapt from Adalberto)
